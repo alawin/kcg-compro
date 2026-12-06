@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>KCG — PT Kurnia Ciptamoda Gemilang</title>
+<link rel="icon" href="uploads/kcg-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#F7F6F2;color:#0B0907;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#188490}
+a:hover{color:#0B0907}
+img{display:block}
+select,button{font-family:'Hanken Grotesk',sans-serif}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F7F6F2;color:#0B0907;font-family:'Hanken Grotesk',sans-serif;padding-top:{{ topPad }};">
+
+<sc-if value="{{ isInventory }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;top:0;left:0;right:0;height:36px;z-index:70;background:#0B0907;color:#F7F6F2;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">
+    <span style="width:8px;height:8px;background:#A8C048;display:block;"></span>
+    <span>Sample data for demonstration</span>
+  </div>
+</sc-if>
+
+<header data-screen-label="Nav" style="border-bottom:1px solid #DDD7CB;background:#F7F6F2;">
+  <div style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:32px;">
+    <a href="#/" aria-label="KCG home" style="display:block;padding:24px 24px 24px 0;">
+      <div style="position:relative;width:62px;height:24px;overflow:hidden;">
+        <img src="uploads/kcg-logo.png" alt="KCG" style="position:absolute;left:-0.5px;top:-17.2px;width:62.4px;height:62.4px;max-width:none;">
+      </div>
+    </a>
+    <nav style="display:flex;flex-wrap:wrap;column-gap:28px;row-gap:8px;padding:12px 0;">
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="5">
+        <a href="{{ l.href }}" style="font-size:14px;font-weight:500;letter-spacing:0.02em;color:{{ l.color }};text-decoration:none;padding:6px 0;border-bottom:1px solid {{ l.border }};">{{ l.label }}</a>
+      </sc-for>
+    </nav>
+  </div>
+</header>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main data-screen-label="Home">
+    <section style="max-width:1440px;margin:0 auto;padding:clamp(32px,5vw,72px) clamp(20px,4vw,56px) clamp(56px,7vw,112px);display:flex;flex-wrap:wrap;gap:clamp(24px,3vw,48px);align-items:flex-end;">
+      <div style="flex:1.35 1 460px;min-width:0;display:flex;flex-direction:column;gap:clamp(32px,4vw,64px);">
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <div style="width:64px;height:2px;background:#188490;"></div>
+          <h1 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(44px,6.2vw,100px);line-height:1.02;letter-spacing:-0.015em;text-wrap:balance;">Indonesia's Home for Five Leading Fashion Brands</h1>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;">
+          <figure style="margin:0;flex:2 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px;">
+            <div style="aspect-ratio:16 / 9;overflow:hidden;background:#DDD7CB;"><img src="uploads/ea-hero-01.jpg" alt="EA7 Emporio Armani campaign" style="width:100%;height:100%;object-fit:cover;"></div>
+            <figcaption style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">EA7 Emporio Armani</figcaption>
+          </figure>
+          <figure style="margin:0;flex:0 1 180px;max-width:200px;min-width:140px;display:flex;flex-direction:column;gap:10px;">
+            <div style="aspect-ratio:4 / 5;overflow:hidden;background:#DDD7CB;"><img src="uploads/pedro-women-01.jpg" alt="PEDRO loafers" style="width:100%;height:100%;object-fit:cover;"></div>
+            <figcaption style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">PEDRO</figcaption>
+          </figure>
+        </div>
+      </div>
+      <figure style="margin:0;flex:1 1 340px;max-width:560px;min-width:0;display:flex;flex-direction:column;gap:10px;">
+        <div style="aspect-ratio:3 / 4;overflow:hidden;background:#DDD7CB;"><img src="uploads/ck-interior-01.jpg" alt="Charles &amp; Keith store interior" style="width:100%;height:100%;object-fit:cover;"></div>
+        <figcaption style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Charles &amp; Keith</figcaption>
+      </figure>
+    </section>
+
+    <section id="about" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px);">
+      <div style="border-top:1px solid #0B0907;padding:clamp(32px,4vw,56px) 0 clamp(56px,7vw,112px);display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,64px);">
+        <div style="flex:0 1 260px;display:flex;align-items:center;gap:10px;align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">
+          <span style="width:8px;height:8px;background:#A8C048;display:block;"></span><span>About KCG</span>
+        </div>
+        <p style="flex:1 1 520px;max-width:980px;margin:0;font-family:'Bodoni Moda',serif;font-size:clamp(24px,2.5vw,38px);line-height:1.32;text-wrap:pretty;">With over 25 years in the Indonesian retail market, PT Kurnia Ciptamoda Gemilang (KCG) has established a strong presence, bringing our partner brands to Indonesia and taking part in driving national economic growth.</p>
+      </div>
+    </section>
+
+    <section style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(72px,9vw,144px);display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,48px);">
+      <div style="flex:1 1 220px;border-top:1px solid #0B0907;padding-top:20px;display:flex;flex-direction:column;gap:8px;">
+        <div style="font-family:'Bodoni Moda',serif;font-size:clamp(64px,8vw,128px);line-height:1;color:#188490;">104</div>
+        <div style="font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Stores</div>
+      </div>
+      <div style="flex:1 1 220px;border-top:1px solid #0B0907;padding-top:20px;display:flex;flex-direction:column;gap:8px;">
+        <div style="font-family:'Bodoni Moda',serif;font-size:clamp(64px,8vw,128px);line-height:1;color:#188490;">5</div>
+        <div style="font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Brands</div>
+      </div>
+      <div style="flex:1 1 220px;border-top:1px solid #0B0907;padding-top:20px;display:flex;flex-direction:column;gap:8px;">
+        <div style="font-family:'Bodoni Moda',serif;font-size:clamp(64px,8vw,128px);line-height:1;color:#188490;">25+</div>
+        <div style="font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Years</div>
+      </div>
+    </section>
+
+    <section id="brands" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(72px,9vw,144px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px);">
+      <div style="border-top:1px solid #0B0907;padding-top:clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+        <h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;">Brand portfolio</h2>
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;"><span style="width:8px;height:8px;background:#A8C048;display:block;"></span><span>Five brands</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(20px,2.5vw,40px);">
+        <sc-for list="{{ bigBrands }}" as="b" hint-placeholder-count="2">
+          <a href="{{ b.href }}" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px;text-decoration:none;color:#0B0907;" style-hover="color:#188490;">
+            <div style="aspect-ratio:4 / 3;overflow:hidden;background:#DDD7CB;"><img src="{{ b.card.src }}" alt="{{ b.name }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ b.card.pos }};"></div>
+            <div style="border-top:1px solid #0B0907;padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;">
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+                <div style="font-family:'Bodoni Moda',serif;font-size:clamp(34px,3.6vw,52px);line-height:1.05;color:inherit;">{{ b.name }}</div>
+                <div style="font-size:16px;line-height:1.5;color:#0B0907;">{{ b.line }}</div>
+              </div>
+              <span style="font-size:14px;font-weight:600;color:#188490;white-space:nowrap;">View brand →</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(20px,2.5vw,40px);">
+        <sc-for list="{{ smallBrands }}" as="b" hint-placeholder-count="3">
+          <a href="{{ b.href }}" style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:16px;text-decoration:none;color:#0B0907;" style-hover="color:#188490;">
+            <div style="aspect-ratio:4 / 5;overflow:hidden;background:#DDD7CB;"><img src="{{ b.card.src }}" alt="{{ b.name }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ b.card.pos }};"></div>
+            <div style="border-top:1px solid #0B0907;padding-top:14px;display:flex;flex-direction:column;gap:8px;">
+              <div style="font-family:'Bodoni Moda',serif;font-size:clamp(26px,2.2vw,32px);line-height:1.1;color:inherit;">{{ b.name }}</div>
+              <div style="font-size:15px;line-height:1.5;color:#0B0907;">{{ b.line }}</div>
+              <span style="font-size:14px;font-weight:600;color:#188490;">View brand →</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="background:#DDD7CB;">
+      <div style="max-width:1440px;margin:0 auto;padding:clamp(32px,4vw,48px) clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;gap:clamp(16px,2vw,32px);">
+        <sc-for list="{{ brands }}" as="b" hint-placeholder-count="5">
+          <a href="{{ b.href }}" style="flex:1 1 200px;min-width:0;border-top:1px solid #0B0907;padding-top:14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#0B0907;">
+            <span style="font-family:'Bodoni Moda',serif;font-size:22px;line-height:1.15;">{{ b.name }}</span>
+            <span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;line-height:1.4;">Authorized Distributor in Indonesia</span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="max-width:1440px;margin:0 auto;padding:clamp(56px,7vw,112px) clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;">
+      <p style="margin:0;font-family:'Bodoni Moda',serif;font-size:clamp(28px,3vw,44px);line-height:1.15;flex:1 1 420px;">Build your career with the KCG team.</p>
+      <a href="#/careers" style="display:inline-flex;align-items:center;padding:16px 28px;background:#0B0907;color:#F7F6F2;font-size:15px;font-weight:600;letter-spacing:0.02em;text-decoration:none;" style-hover="background:#188490;color:#F7F6F2;">View careers</a>
+    </section>
+  </main>
+</sc-if>
+
+<sc-if value="{{ isBrand }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Brand page" style="max-width:1440px;margin:0 auto;padding:clamp(24px,3vw,40px) clamp(20px,4vw,56px) clamp(72px,9vw,144px);display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);">
+    <a href="#/brands" style="align-self:flex-start;font-size:14px;font-weight:600;color:#188490;text-decoration:none;">← All brands</a>
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,4vw,64px);align-items:flex-end;">
+      <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:24px;">
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;"><span style="width:8px;height:8px;background:#A8C048;display:block;"></span><span>{{ brand.idx }} / 05</span></div>
+        <h1 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(52px,6.6vw,112px);line-height:0.98;letter-spacing:-0.015em;text-wrap:balance;">{{ brand.name }}</h1>
+        <p style="margin:0;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(22px,2vw,30px);line-height:1.3;max-width:560px;">{{ brand.line }}</p>
+        <div style="border-top:2px solid #188490;padding-top:16px;font-size:clamp(17px,1.4vw,20px);font-weight:600;line-height:1.4;max-width:560px;">Authorized Distributor of {{ brand.name }} in Indonesia</div>
+      </div>
+      <figure style="margin:0;flex:1.4 1 420px;min-width:0;max-width:{{ brand.lead.maxW }};">
+        <div style="aspect-ratio:{{ brand.lead.ratio }};overflow:hidden;background:#DDD7CB;"><img src="{{ brand.lead.src }}" alt="{{ brand.name }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ brand.lead.pos }};"></div>
+      </figure>
+    </div>
+    <sc-if value="{{ brand.hasGallery }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-wrap:wrap;gap:16px;">
+        <sc-for list="{{ brand.gallery }}" as="g" hint-placeholder-count="2">
+          <figure style="margin:0;flex:{{ g.flex }};max-width:{{ g.maxW }};min-width:0;">
+            <div style="aspect-ratio:{{ g.ratio }};overflow:hidden;background:#DDD7CB;"><img src="{{ g.src }}" alt="{{ brand.name }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ g.pos }};"></div>
+          </figure>
+        </sc-for>
+      </div>
+    </sc-if>
+    <a href="{{ nextBrand.href }}" style="border-top:1px solid #0B0907;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;text-decoration:none;color:#0B0907;" style-hover="color:#188490;">
+      <span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#0B0907;">Next brand</span>
+      <span style="font-family:'Bodoni Moda',serif;font-size:clamp(28px,3vw,44px);color:inherit;">{{ nextBrand.name }} →</span>
+    </a>
+  </main>
+</sc-if>
+
+<sc-if value="{{ isCareers }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Careers" style="max-width:1440px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(20px,4vw,56px) clamp(72px,9vw,144px);display:flex;flex-direction:column;gap:clamp(40px,5vw,64px);">
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div style="width:64px;height:2px;background:#188490;"></div>
+      <h1 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(52px,6.6vw,112px);line-height:1;">Careers</h1>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,64px);border-top:1px solid #0B0907;padding-top:24px;">
+      <h2 style="flex:0 1 260px;margin:0;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Open positions</h2>
+      <div style="flex:1 1 520px;display:flex;flex-direction:column;gap:12px;">
+        <sc-for list="{{ jobSlots }}" as="j" hint-placeholder-count="3">
+          <div style="border:1px dashed #0B0907;padding:20px 22px;min-height:96px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#188490;">To be supplied by KCG</span>
+              <span style="font-size:15px;">{{ j.label }}</span>
+            </div>
+            <span style="font-size:13px;">{{ j.meta }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,64px);border-top:1px solid #0B0907;padding-top:24px;">
+      <h2 style="flex:0 1 260px;margin:0;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">How to apply</h2>
+      <div style="flex:1 1 520px;border:1px dashed #0B0907;padding:20px 22px;min-height:120px;display:flex;flex-direction:column;gap:6px;">
+        <span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#188490;">To be supplied by KCG</span>
+        <span style="font-size:15px;">Application process and recruitment email</span>
+      </div>
+    </div>
+  </main>
+</sc-if>
+
+<sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Contact" style="max-width:1440px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(20px,4vw,56px) clamp(72px,9vw,144px);display:flex;flex-direction:column;gap:clamp(40px,5vw,64px);">
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div style="width:64px;height:2px;background:#188490;"></div>
+      <h1 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(52px,6.6vw,112px);line-height:1;">Contact</h1>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(16px,2vw,32px);">
+      <sc-for list="{{ contactSlots }}" as="c" hint-placeholder-count="3">
+        <div style="flex:1 1 280px;min-width:0;border-top:1px solid #0B0907;padding-top:16px;display:flex;flex-direction:column;gap:14px;">
+          <h2 style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">{{ c.label }}</h2>
+          <div style="border:1px dashed #0B0907;padding:20px 22px;min-height:{{ c.h }};display:flex;flex-direction:column;gap:6px;">
+            <span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#188490;">To be supplied by KCG</span>
+            <span style="font-size:15px;">{{ c.note }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+</sc-if>
+
+<sc-if value="{{ isInventory }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Inventory" style="max-width:1600px;margin:0 auto;padding:clamp(28px,3vw,44px) clamp(20px,3vw,40px) clamp(56px,6vw,96px);display:flex;flex-direction:column;gap:28px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <h1 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(44px,5vw,72px);line-height:1;">Inventory</h1>
+        <p style="margin:0;font-size:16px;line-height:1.5;max-width:620px;">Stock across all five brands and all stores, by SKU and size, with suggested transfers.</p>
+      </div>
+      <button onClick="{{ resetFilters }}" style="background:none;border:none;padding:6px 0;font-size:14px;font-weight:600;color:#188490;cursor:pointer;border-bottom:1px solid #188490;">Reset filters</button>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid #0B0907;padding-top:20px;">
+      <sc-for list="{{ filterDefs }}" as="f" hint-placeholder-count="4">
+        <label style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:6px;">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">{{ f.label }}</span>
+          <select value="{{ f.value }}" onChange="{{ f.onChange }}" style="appearance:auto;border:1px solid #0B0907;border-radius:0;background:#F7F6F2;color:#0B0907;font-size:14px;padding:10px 10px;height:42px;cursor:pointer;">
+            <sc-for list="{{ f.options }}" as="o"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+          </select>
+        </label>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      <sc-for list="{{ summary }}" as="s" hint-placeholder-count="4">
+        <div style="flex:1 1 200px;min-width:0;background:#DDD7CB;padding:18px 20px;display:flex;flex-direction:column;gap:6px;">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">{{ s.label }}</span>
+          <span style="font-family:'Bodoni Moda',serif;font-size:clamp(40px,3.6vw,56px);line-height:1;color:#188490;">{{ s.value }}</span>
+          <span style="font-size:13px;line-height:1.4;">{{ s.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;">
+      <section style="flex:1 1 680px;min-width:0;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <h2 style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Stock on hand · SKU × size × store</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12px;font-weight:500;">
+            <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;background:#C2412D;display:block;"></span>Out (0)</span>
+            <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;background:#E8B04A;display:block;"></span>Low (1–2)</span>
+            <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border:1px solid #188490;display:block;"></span>Healthy (3+)</span>
+          </div>
+        </div>
+        <div style="overflow-x:auto;border-top:1px solid #0B0907;">
+          <div style="min-width:{{ tableMinW }};display:flex;flex-direction:column;">
+            <div style="display:grid;grid-template-columns:{{ gridCols }};gap:2px;padding:10px 0;border-bottom:1px solid #DDD7CB;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">
+              <span>SKU / size</span>
+              <sc-for list="{{ visStores }}" as="st"><span style="text-align:center;">{{ st }}</span></sc-for>
+              <span style="text-align:center;">Total</span>
+            </div>
+            <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:32px 0;font-size:15px;">No SKUs match these filters.</div>
+            </sc-if>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+              <div style="display:flex;flex-direction:column;border-bottom:1px solid #DDD7CB;padding:10px 0 12px;gap:2px;background:{{ r.bg }};">
+                <button onClick="{{ r.open }}" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;background:none;border:none;padding:4px 0 8px;cursor:pointer;text-align:left;color:#0B0907;">
+                  <span style="font-size:14px;font-weight:700;color:#188490;border-bottom:1px solid #188490;letter-spacing:0.02em;">{{ r.code }}</span>
+                  <span style="font-size:13px;">{{ r.brandName }} · {{ r.catLabel }}</span>
+                  <span style="font-size:12px;font-weight:600;">{{ r.flag }}</span>
+                </button>
+                <sc-for list="{{ r.sizes }}" as="z">
+                  <div style="display:grid;grid-template-columns:{{ gridCols }};gap:2px;align-items:center;">
+                    <span style="font-size:13px;">{{ z.label }}</span>
+                    <sc-for list="{{ z.cells }}" as="c">
+                      <span style="height:30px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;background:{{ c.bg }};color:{{ c.fg }};">{{ c.v }}</span>
+                    </sc-for>
+                    <span style="text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;">{{ z.total }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <aside style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:36px;">
+        <sc-for list="{{ lists }}" as="L" hint-placeholder-count="2">
+          <div style="display:flex;flex-direction:column;gap:0;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;">
+              <h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:30px;line-height:1.1;">{{ L.title }}</h2>
+              <span style="font-size:13px;font-weight:600;">{{ L.count }}</span>
+            </div>
+            <p style="margin:0 0 12px;font-size:13px;line-height:1.5;">{{ L.desc }}</p>
+            <sc-if value="{{ L.empty }}" hint-placeholder-val="{{ false }}">
+              <div style="border-top:1px solid #0B0907;padding:16px 0;font-size:14px;">No suggestions for these filters.</div>
+            </sc-if>
+            <sc-for list="{{ L.items }}" as="s" hint-placeholder-count="3">
+              <div style="border-top:1px solid #0B0907;padding:14px 0 16px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <button onClick="{{ s.openSku }}" style="background:none;border:none;padding:0;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:0.04em;color:#188490;">{{ s.sku }} · {{ s.brandName }}</button>
+                  <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;background:{{ s.chipBg }};color:{{ s.chipFg }};">{{ s.statusLabel }}</span>
+                </div>
+                <div style="font-size:16px;font-weight:600;line-height:1.35;text-decoration:{{ s.deco }};">{{ s.action }}</div>
+                <div style="font-size:13px;line-height:1.5;">{{ s.reason }}</div>
+                <sc-if value="{{ s.pending }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;gap:8px;padding-top:4px;">
+                    <button onClick="{{ s.approve }}" style="padding:9px 16px;background:#188490;color:#F7F6F2;border:1px solid #188490;border-radius:0;font-size:13px;font-weight:600;cursor:pointer;" style-hover="background:#0B0907;border-color:#0B0907;">Approve</button>
+                    <button onClick="{{ s.dismiss }}" style="padding:9px 16px;background:transparent;color:#0B0907;border:1px solid #0B0907;border-radius:0;font-size:13px;font-weight:600;cursor:pointer;" style-hover="background:#DDD7CB;">Dismiss</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ s.decided }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ s.undo }}" style="align-self:flex-start;background:none;border:none;padding:2px 0;font-size:13px;font-weight:600;color:#188490;border-bottom:1px solid #188490;cursor:pointer;">Undo</button>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </aside>
+    </div>
+  </main>
+</sc-if>
+
+<footer data-screen-label="Footer" style="background:#0B0907;color:#F7F6F2;">
+  <div style="max-width:1440px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(20px,4vw,56px) 32px;display:flex;flex-direction:column;gap:48px;">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,96px);justify-content:space-between;">
+      <a href="#/" aria-label="KCG home" style="display:block;padding:32px 32px 32px 0;align-self:flex-start;">
+        <div style="position:relative;width:83px;height:32px;overflow:hidden;">
+          <img src="uploads/kcg-logo.png" alt="KCG" style="position:absolute;left:-0.65px;top:-22.9px;width:83.2px;height:83.2px;max-width:none;">
+        </div>
+      </a>
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,96px);">
+        <div style="display:flex;flex-direction:column;gap:12px;min-width:200px;">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;background:#A8C048;display:block;"></span>Brands</span>
+          <sc-for list="{{ brands }}" as="b" hint-placeholder-count="5">
+            <a href="{{ b.href }}" style="color:#F7F6F2;text-decoration:none;font-family:'Bodoni Moda',serif;font-size:20px;" style-hover="text-decoration:underline;">{{ b.name }}</a>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;min-width:160px;">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;background:#A8C048;display:block;"></span>Company</span>
+          <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="5">
+            <a href="{{ l.href }}" style="color:#F7F6F2;text-decoration:none;font-size:15px;" style-hover="text-decoration:underline;">{{ l.label }}</a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(221,215,203,0.35);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;">
+      <span>© 2026 PT Kurnia Ciptamoda Gemilang</span>
+      <span>Est. 2000 · Jakarta, Indonesia</span>
+    </div>
+  </div>
+</footer>
+
+<sc-if value="{{ panelOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closePanel }}" style="position:fixed;inset:0;background:rgba(11,9,7,0.4);z-index:80;"></div>
+  <aside data-screen-label="SKU panel" style="position:fixed;top:36px;right:0;bottom:0;width:min(600px,100vw);background:#F7F6F2;border-left:1px solid #0B0907;z-index:90;overflow-y:auto;padding:24px clamp(20px,3vw,32px) 40px;display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">{{ panel.brandName }} · {{ panel.catLabel }}</span>
+        <h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:40px;line-height:1;">{{ panel.code }}</h2>
+      </div>
+      <button onClick="{{ closePanel }}" style="background:none;border:1px solid #0B0907;border-radius:0;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:#0B0907;">Close</button>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div style="flex:1 1 120px;background:#DDD7CB;padding:12px 14px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">On hand</span><span style="font-family:'Bodoni Moda',serif;font-size:32px;color:#188490;">{{ panel.onTotal }}</span></div>
+      <div style="flex:1 1 120px;background:#DDD7CB;padding:12px 14px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Sold, last 4 weeks</span><span style="font-family:'Bodoni Moda',serif;font-size:32px;color:#188490;">{{ panel.soldTotal }}</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <h3 style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Stock per store per size</h3>
+      <p style="margin:0;font-size:13px;">Top figure: units on hand. Below: units sold in the last 4 weeks.</p>
+      <div style="overflow-x:auto;border-top:1px solid #0B0907;">
+        <div style="min-width:{{ panel.minW }};display:flex;flex-direction:column;">
+          <div style="display:grid;grid-template-columns:{{ panel.cols }};gap:2px;padding:8px 0;border-bottom:1px solid #DDD7CB;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">
+            <span>Store</span>
+            <sc-for list="{{ panel.sizeHeads }}" as="h"><span style="text-align:center;">{{ h }}</span></sc-for>
+            <span style="text-align:center;">On hand</span>
+            <span style="text-align:center;">Sold 4w</span>
+          </div>
+          <sc-for list="{{ panel.storeRows }}" as="row">
+            <div style="display:grid;grid-template-columns:{{ panel.cols }};gap:2px;align-items:center;padding:6px 0;border-bottom:1px solid #DDD7CB;">
+              <span style="font-size:13px;font-weight:500;">{{ row.store }}</span>
+              <sc-for list="{{ row.cells }}" as="c">
+                <span style="display:flex;flex-direction:column;align-items:stretch;gap:2px;">
+                  <span style="height:26px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;background:{{ c.bg }};color:{{ c.fg }};">{{ c.on }}</span>
+                  <span style="text-align:center;font-size:11px;font-variant-numeric:tabular-nums;">{{ c.sold }} sold</span>
+                </span>
+              </sc-for>
+              <span style="text-align:center;font-size:13px;font-weight:700;">{{ row.onTotal }}</span>
+              <span style="text-align:center;font-size:13px;font-weight:700;">{{ row.soldTotal }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0;">
+      <h3 style="margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Suggested action</h3>
+      <sc-if value="{{ panel.none }}" hint-placeholder-val="{{ false }}">
+        <div style="border-top:1px solid #0B0907;padding:14px 0;font-size:14px;line-height:1.5;">No transfer suggested. Stock and sales are in balance across stores.</div>
+      </sc-if>
+      <sc-for list="{{ panel.sugg }}" as="s">
+        <div style="border-top:1px solid #0B0907;padding:14px 0 16px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <span style="font-size:12px;font-weight:700;letter-spacing:0.04em;">{{ s.kindLabel }}</span>
+            <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;background:{{ s.chipBg }};color:{{ s.chipFg }};">{{ s.statusLabel }}</span>
+          </div>
+          <div style="font-size:16px;font-weight:600;line-height:1.35;text-decoration:{{ s.deco }};">{{ s.action }}</div>
+          <div style="font-size:13px;line-height:1.5;">{{ s.reason }}</div>
+          <sc-if value="{{ s.pending }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;gap:8px;padding-top:4px;">
+              <button onClick="{{ s.approve }}" style="padding:9px 16px;background:#188490;color:#F7F6F2;border:1px solid #188490;border-radius:0;font-size:13px;font-weight:600;cursor:pointer;" style-hover="background:#0B0907;border-color:#0B0907;">Approve</button>
+              <button onClick="{{ s.dismiss }}" style="padding:9px 16px;background:transparent;color:#0B0907;border:1px solid #0B0907;border-radius:0;font-size:13px;font-weight:600;cursor:pointer;" style-hover="background:#DDD7CB;">Dismiss</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ s.decided }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ s.undo }}" style="align-self:flex-start;background:none;border:none;padding:2px 0;font-size:13px;font-weight:600;color:#188490;border-bottom:1px solid #188490;cursor:pointer;">Undo</button>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </aside>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;inventory&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;'home'|'inventory'&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;comfortable&quot;,&quot;compact&quot;],&quot;default&quot;:&quot;comfortable&quot;,&quot;tsType&quot;:&quot;'comfortable'|'compact'&quot;}}">
+const BRANDS = [
+  { id: 'ck', name: 'Charles & Keith', line: 'Empowering, trend-forward designs for women.',
+    card: { src: 'uploads/ck-storefront-01.jpg', pos: 'center' },
+    lead: { src: 'uploads/ck-storefront-01.jpg', ratio: '3 / 2', pos: 'center', maxW: '100%' },
+    gallery: [
+      { src: 'uploads/ck-interior-01.jpg', ratio: '3 / 4', pos: 'center', flex: '1 1 320px', maxW: '640px' },
+      { src: 'uploads/ck-interior-02.jpg', ratio: '3 / 4', pos: 'center', flex: '1 1 320px', maxW: '640px' }] },
+  { id: 'pedro', name: 'PEDRO', line: 'Effortless essentials for men and women.',
+    card: { src: 'uploads/pedro-storefront.jpg', pos: 'center' },
+    lead: { src: 'uploads/pedro-storefront.jpg', ratio: '16 / 9', pos: 'center', maxW: '100%' },
+    gallery: [
+      { src: 'uploads/pedro-men-01.jpg', ratio: '4 / 5', pos: 'center', flex: '0 1 344px', maxW: '344px' },
+      { src: 'uploads/pedro-women-01.jpg', ratio: '4 / 5', pos: 'center', flex: '0 1 344px', maxW: '344px' }] },
+  { id: 'ea7', name: 'EA7 Emporio Armani', line: 'Luxurious, comfortable sportswear.',
+    card: { src: 'uploads/ea-campaign-01.jpg', pos: '22% center' },
+    lead: { src: 'uploads/ea-hero-01.jpg', ratio: '3 / 2', pos: 'center', maxW: '100%' },
+    gallery: [{ src: 'uploads/ea-campaign-01.jpg', ratio: '16 / 9', pos: 'center', flex: '1 1 100%', maxW: '100%' }] },
+  { id: 'ax', name: 'Armani Exchange', line: 'Casually sophisticated apparel with a modern edge.',
+    card: { src: 'uploads/ax-campaign-02.jpg', pos: 'center' },
+    lead: { src: 'uploads/ax-campaign-01.jpg', ratio: '3 / 2', pos: 'center', maxW: '100%' },
+    gallery: [{ src: 'uploads/ax-campaign-02.jpg', ratio: '16 / 9', pos: 'center', flex: '1 1 100%', maxW: '100%' }] },
+  { id: 'pomelo', name: 'Pomelo', line: "Southeast Asia's leading destination for trendy, sustainable fashion.",
+    card: { src: 'uploads/pomelo-jakarta-store.jpg', pos: 'center' },
+    lead: { src: 'uploads/pomelo-jakarta-store.jpg', ratio: '3 / 2', pos: 'center', maxW: '560px' },
+    gallery: [] },
+].map((b, i) => ({ ...b, idx: String(i + 1).padStart(2, '0'), href: '#/brand/' + b.id, hasGallery: b.gallery.length > 0 }));
+const BMAP = Object.fromEntries(BRANDS.map(b => [b.id, b]));
+
+const STORES = ['Jakarta 01', 'Jakarta 02', 'Jakarta 03', 'Surabaya 01', 'Surabaya 02', 'Bandung 01', 'Medan 01'];
+const CATS = { BAG: 'Bags', SHO: 'Shoes', APP: 'Apparel', ACC: 'Accessories' };
+const SIZES = {
+  ck: { BAG: ['OS'], SHO: ['36', '37', '38', '39', '40'] },
+  pedro: { SHO: ['39', '40', '41', '42', '43'], BAG: ['OS'] },
+  ea7: { APP: ['S', 'M', 'L', 'XL'], SHO: ['40', '41', '42', '43', '44'] },
+  ax: { APP: ['S', 'M', 'L', 'XL'], ACC: ['OS'] },
+  pomelo: { APP: ['XS', 'S', 'M', 'L'] },
+};
+const SKU_DEF = [
+  ['CK-BAG-0142', 'ck', 'BAG'], ['CK-BAG-0187', 'ck', 'BAG'], ['CK-SHO-0311', 'ck', 'SHO'], ['CK-SHO-0356', 'ck', 'SHO'],
+  ['PD-SHO-0420', 'pedro', 'SHO'], ['PD-SHO-0433', 'pedro', 'SHO'], ['PD-BAG-0215', 'pedro', 'BAG'],
+  ['EA7-APP-0508', 'ea7', 'APP'], ['EA7-APP-0522', 'ea7', 'APP'], ['EA7-SHO-0610', 'ea7', 'SHO'],
+  ['AX-APP-0704', 'ax', 'APP'], ['AX-APP-0719', 'ax', 'APP'], ['AX-ACC-0802', 'ax', 'ACC'],
+  ['PML-APP-0905', 'pomelo', 'APP'], ['PML-APP-0931', 'pomelo', 'APP'], ['PML-APP-0948', 'pomelo', 'APP'],
+];
+const sizeLabel = z => (z === 'OS' ? 'One size' : 'Size ' + z);
+
+function rng(seed) {
+  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function buildData() {
+  const r = rng(20261205);
+  return SKU_DEF.map(([code, brand, cat]) => {
+    const sizes = SIZES[brand][cat];
+    const mult = sizes.length === 1 ? 2.2 : 1;
+    const demand = STORES.map(() => [0.15, 0.4, 0.8, 1.1, 1.5, 2][Math.floor(r() * 6)]);
+    const stock = {};
+    STORES.forEach((st, si) => {
+      stock[st] = {};
+      sizes.forEach(z => {
+        let on = Math.round(r() * 7 * mult);
+        if (r() < 0.11) on = 0;
+        const sold = Math.round(demand[si] * r() * 5 * mult);
+        stock[st][z] = { on, sold };
+      });
+    });
+    return { code, brand, cat, sizes, stock };
+  });
+}
+function buildSuggestions(data) {
+  const out = [];
+  data.forEach(s => {
+    s.sizes.forEach(z => {
+      let best = null;
+      STORES.forEach(a => {
+        const A = s.stock[a][z];
+        if (A.on !== 0 || A.sold < 3) return;
+        if (!best || A.sold > s.stock[best.a][z].sold) best = { a };
+      });
+      if (!best) return;
+      const a = best.a, A = s.stock[a][z];
+      let donor = null;
+      STORES.forEach(b => {
+        if (b === a) return;
+        const B = s.stock[b][z];
+        if (B.on >= 4 && B.on - B.sold >= 2 && (!donor || B.on > s.stock[donor][z].on)) donor = b;
+      });
+      if (!donor) return;
+      const B = s.stock[donor][z];
+      const qty = Math.max(1, Math.min(B.on - 2, A.sold));
+      out.push({ id: `fill-${s.code}-${z}`, kind: 'fill', sku: s.code, brand: s.brand, cat: s.cat, size: z, from: donor, to: a,
+        action: `Move ${qty} × ${sizeLabel(z).toLowerCase()} from ${donor} to ${a}`,
+        reason: `${sizeLabel(z)} is sold out at ${a} after ${A.sold} sold in 4 weeks. ${donor} has ${B.on} on hand and sold ${B.sold}.` });
+    });
+    const agg = STORES.map(st => { let on = 0, sold = 0; s.sizes.forEach(z => { on += s.stock[st][z].on; sold += s.stock[st][z].sold; }); return { st, on, sold }; });
+    const slow = agg.filter(x => x.on >= 6 && x.sold / x.on <= 0.3).sort((x, y) => x.sold / x.on - y.sold / y.on)[0];
+    const fast = agg.filter(x => x.sold >= 4 && x.sold / Math.max(1, x.on) >= 0.9).sort((x, y) => y.sold / Math.max(1, y.on) - x.sold / Math.max(1, x.on))[0];
+    if (slow && fast && slow.st !== fast.st) {
+      const qty = Math.floor(slow.on / 2);
+      out.push({ id: `slow-${s.code}`, kind: 'slow', sku: s.code, brand: s.brand, cat: s.cat, size: null, from: slow.st, to: fast.st,
+        action: `Move ${qty} units from ${slow.st} to ${fast.st}`,
+        reason: `${slow.st} sold ${slow.sold} of ${slow.on} units in 4 weeks. ${fast.st} sold ${fast.sold} with ${fast.on} on hand.` });
+    }
+  });
+  return out;
+}
+const DATA = buildData();
+const SUGG = buildSuggestions(DATA);
+const DMAP = Object.fromEntries(DATA.map(d => [d.code, d]));
+const ALL_SIZES = ['OS', 'XS', 'S', 'M', 'L', 'XL', '36', '37', '38', '39', '40', '41', '42', '43', '44'];
+
+function cellStyle(v) {
+  if (v === 0) return { bg: '#C2412D', fg: '#F7F6F2' };
+  if (v <= 2) return { bg: '#E8B04A', fg: '#0B0907' };
+  return { bg: 'transparent', fg: '#188490' };
+}
+
+class Component extends DCLogic {
+  state = { ...this.parse(), f: { brand: 'all', store: 'all', cat: 'all', size: 'all' }, decisions: {}, panelSku: null };
+
+  parse() {
+    const h = (window.location.hash || '').replace(/^#\/?/, '');
+    if (!h && this.props && this.props.startPage === 'inventory') return { page: 'inventory', brandId: null, anchor: null };
+    const [p, arg] = h.split('/');
+    if (p === 'brand' && BMAP[arg]) return { page: 'brand', brandId: arg, anchor: null };
+    if (['careers', 'contact', 'inventory'].includes(p)) return { page: p, brandId: null, anchor: null };
+    if (p === 'about' || p === 'brands') return { page: 'home', brandId: null, anchor: p };
+    return { page: 'home', brandId: null, anchor: null };
+  }
+  componentDidMount() {
+    this.onHash = () => this.setState({ ...this.parse(), panelSku: null, nav: Date.now() });
+    this.onKey = e => { if (e.key === 'Escape') this.setState({ panelSku: null }); };
+    window.addEventListener('hashchange', this.onHash);
+    window.addEventListener('keydown', this.onKey);
+    this.scroll();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('hashchange', this.onHash);
+    window.removeEventListener('keydown', this.onKey);
+  }
+  componentDidUpdate(_, prev) { if (prev.nav !== this.state.nav) this.scroll(); }
+  scroll() {
+    setTimeout(() => {
+      const el = this.state.anchor && document.getElementById(this.state.anchor);
+      window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY : 0 });
+    }, 30);
+  }
+  setF(k, v) { this.setState(s => ({ f: { ...s.f, [k]: v } })); }
+  decide(id, v) { this.setState(s => { const d = { ...s.decisions }; if (v) d[id] = v; else delete d[id]; return { decisions: d }; }); }
+
+  decorate(s) {
+    const st = this.state.decisions[s.id];
+    const map = { approved: ['Approved', '#188490', '#F7F6F2'], dismissed: ['Dismissed', '#DDD7CB', '#0B0907'] };
+    const [statusLabel, chipBg, chipFg] = map[st] || ['Pending', '#A8C048', '#0B0907'];
+    return { ...s, brandName: BMAP[s.brand].name, kindLabel: s.kind === 'fill' ? 'Size fill' : 'Slow mover',
+      statusLabel, chipBg, chipFg, pending: !st, decided: !!st, deco: st === 'dismissed' ? 'line-through' : 'none',
+      approve: () => this.decide(s.id, 'approved'), dismiss: () => this.decide(s.id, 'dismissed'), undo: () => this.decide(s.id, null),
+      openSku: () => this.setState({ panelSku: s.sku }) };
+  }
+
+  renderVals() {
+    const { page, brandId, anchor, f, panelSku } = this.state;
+    const dense = this.props.density === 'compact';
+    const links = [['About', '#/about'], ['Brands', '#/brands'], ['Inventory', '#/inventory'], ['Careers', '#/careers'], ['Contact', '#/contact']];
+    const activeOf = l => (l === 'About' && anchor === 'about') || (l === 'Brands' && (anchor === 'brands' || page === 'brand')) || l.toLowerCase() === page;
+    const navLinks = links.map(([label, href]) => { const a = activeOf(label); return { label, href, color: a ? '#188490' : '#0B0907', border: a ? '#188490' : 'transparent' }; });
+
+    const brand = BMAP[brandId] || BRANDS[0];
+    const nextBrand = BRANDS[(BRANDS.indexOf(brand) + 1) % BRANDS.length];
+
+    // inventory
+    const skus = DATA.filter(d => (f.brand === 'all' || d.brand === f.brand) && (f.cat === 'all' || d.cat === f.cat) && (f.size === 'all' || d.sizes.includes(f.size)));
+    const visStores = f.store === 'all' ? STORES : [f.store];
+    const gridCols = `minmax(120px,1.4fr) repeat(${visStores.length}, minmax(${dense ? 52 : 64}px,1fr)) minmax(56px,0.8fr)`;
+    let totalUnits = 0, skusOut = 0;
+    const rows = skus.map(d => {
+      const sizes = d.sizes.filter(z => f.size === 'all' || z === f.size);
+      let anyOut = false;
+      const sz = sizes.map(z => {
+        let total = 0;
+        const cells = visStores.map(st => { const v = d.stock[st][z].on; total += v; if (v === 0) anyOut = true; return { v, ...cellStyle(v) }; });
+        totalUnits += total;
+        return { label: sizeLabel(z), cells, total };
+      });
+      if (anyOut) skusOut++;
+      return { code: d.code, brandName: BMAP[d.brand].name, catLabel: CATS[d.cat], sizes: sz, flag: anyOut ? 'Out in ≥1 store' : '',
+        bg: panelSku === d.code ? '#DDD7CB' : 'transparent', open: () => this.setState({ panelSku: d.code }) };
+    });
+    const sMatch = s => (f.brand === 'all' || s.brand === f.brand) && (f.cat === 'all' || s.cat === f.cat) &&
+      (f.store === 'all' || s.from === f.store || s.to === f.store) &&
+      (f.size === 'all' || (s.size ? s.size === f.size : DMAP[s.sku].sizes.includes(f.size)));
+    const fs = SUGG.filter(sMatch).map(s => this.decorate(s));
+    const fill = fs.filter(s => s.kind === 'fill'), slow = fs.filter(s => s.kind === 'slow');
+    const pendingN = fs.filter(s => s.pending).length;
+    const lists = [
+      { title: 'Size fill', desc: 'A size is sold out at one store and available at another. Move it to where it sells.', items: fill },
+      { title: 'Slow movers', desc: 'A SKU sells slowly at one store and well at another. Move the slow stock to the store that sells it.', items: slow },
+    ].map(L => ({ ...L, empty: L.items.length === 0, count: `${L.items.filter(i => i.pending).length} pending / ${L.items.length}` }));
+
+    const opt = (arr) => [{ value: 'all', label: 'All' }, ...arr];
+    const sizeOpts = ALL_SIZES.filter(z => DATA.some(d => (f.brand === 'all' || d.brand === f.brand) && (f.cat === 'all' || d.cat === f.cat) && d.sizes.includes(z)));
+    const filterDefs = [
+      { k: 'brand', label: 'Brand', options: opt(BRANDS.map(b => ({ value: b.id, label: b.name }))) },
+      { k: 'store', label: 'Store', options: opt(STORES.map(s => ({ value: s, label: s }))) },
+      { k: 'cat', label: 'Category', options: opt(Object.entries(CATS).map(([value, label]) => ({ value, label }))) },
+      { k: 'size', label: 'Size', options: opt(sizeOpts.map(z => ({ value: z, label: z === 'OS' ? 'One size' : z }))) },
+    ].map(d => ({ ...d, value: f[d.k], onChange: e => this.setF(d.k, e.target.value) }));
+
+    const summary = [
+      { label: 'Total units', value: totalUnits.toLocaleString('en-US'), note: `${skus.length} SKUs across ${visStores.length} store${visStores.length > 1 ? 's' : ''}` },
+      { label: 'SKUs out of stock', value: skusOut, note: 'Out in at least one store' },
+      { label: 'Suggested transfers', value: pendingN, note: `${fs.length - pendingN} already decided` },
+      { label: 'Slow movers', value: slow.length, note: 'SKU and store pairs to rebalance' },
+    ];
+
+    let panel = null;
+    if (panelSku && DMAP[panelSku]) {
+      const d = DMAP[panelSku];
+      let onTotal = 0, soldTotal = 0;
+      const storeRows = STORES.map(st => {
+        let o = 0, so = 0;
+        const cells = d.sizes.map(z => { const c = d.stock[st][z]; o += c.on; so += c.sold; return { on: c.on, sold: c.sold, ...cellStyle(c.on) }; });
+        onTotal += o; soldTotal += so;
+        return { store: st, cells, onTotal: o, soldTotal: so };
+      });
+      const sugg = SUGG.filter(s => s.sku === d.code).map(s => this.decorate(s));
+      panel = { code: d.code, brandName: BMAP[d.brand].name, catLabel: CATS[d.cat], onTotal, soldTotal, storeRows, sugg, none: sugg.length === 0,
+        sizeHeads: d.sizes.map(z => (z === 'OS' ? 'One size' : z)),
+        cols: `minmax(92px,1.3fr) repeat(${d.sizes.length}, minmax(48px,1fr)) minmax(56px,0.9fr) minmax(56px,0.9fr)`,
+        minW: `${200 + d.sizes.length * 52}px` };
+    }
+
+    return {
+      topPad: page === 'inventory' ? '36px' : '0px',
+      isHome: page === 'home', isBrand: page === 'brand', isCareers: page === 'careers', isContact: page === 'contact', isInventory: page === 'inventory',
+      navLinks, brands: BRANDS, bigBrands: BRANDS.slice(0, 2), smallBrands: BRANDS.slice(2), brand, nextBrand,
+      jobSlots: [1, 2, 3].map(n => ({ label: 'Job title, department and location', meta: `Position ${String(n).padStart(2, '0')}` })),
+      contactSlots: [
+        { label: 'Head office address', note: 'Street address, city, postal code', h: '160px' },
+        { label: 'Phone', note: 'Main office number', h: '160px' },
+        { label: 'Email', note: 'General and partnership enquiries', h: '160px' },
+      ],
+      filterDefs, summary, rows, noRows: rows.length === 0, visStores, gridCols,
+      tableMinW: `${140 + visStores.length * (dense ? 54 : 66) + 60}px`, lists,
+      resetFilters: () => this.setState({ f: { brand: 'all', store: 'all', cat: 'all', size: 'all' } }),
+      panelOpen: !!panel, panel: panel || {}, closePanel: () => this.setState({ panelSku: null }),
+    };
+  }
+}
+</script>
+</body>
+</html>

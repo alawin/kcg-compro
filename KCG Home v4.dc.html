@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>KCG — PT Kurnia Ciptamoda Gemilang</title>
+<link rel="icon" href="uploads/kcg-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0;background:#F7F6F2;color:#0B0907;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#188490;text-decoration:none}
+a:hover{color:#0B0907}
+img{display:block}
+button{font-family:'Geist',sans-serif}
+@keyframes kcgUp{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
+@keyframes kcgDown{from{transform:translate3d(0,-50%,0)}to{transform:translate3d(0,0,0)}}
+</style>
+</helmet>
+<div style="background:#F7F6F2;color:#0B0907;font-family:'Geist',sans-serif;overflow-x:clip;">
+
+<header style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1000px,calc(100% - 24px));border-radius:999px;background:rgba(247,246,242,0.46);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid rgba(255,255,255,0.65);box-shadow:inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -1px 0 rgba(11,9,7,0.04), 0 8px 32px rgba(11,9,7,0.10);">
+  <div style="padding:0 10px 0 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:20px;">
+    <a href="#top" aria-label="KCG" style="display:block;padding:15px 18px 15px 0;">
+      <div style="position:relative;width:46px;height:18px;overflow:hidden;">
+        <img src="uploads/kcg-logo.png" alt="KCG" style="position:absolute;left:-0.37px;top:-12.9px;width:46.8px;height:46.8px;max-width:none;">
+      </div>
+    </a>
+    <nav style="display:flex;flex-wrap:wrap;align-items:center;column-gap:4px;row-gap:4px;padding:6px 0;">
+      <a href="#about" style="font-size:13px;color:#0B0907;padding:8px 14px;border-radius:999px;" style-hover="background:rgba(255,255,255,0.6);color:#0B0907;">About</a>
+      <a href="#brands" style="font-size:13px;color:#0B0907;padding:8px 14px;border-radius:999px;" style-hover="background:rgba(255,255,255,0.6);color:#0B0907;">Brands</a>
+      <a href="#careers" style="font-size:13px;color:#0B0907;padding:8px 14px;border-radius:999px;" style-hover="background:rgba(255,255,255,0.6);color:#0B0907;">Careers</a>
+      <a href="#contact" style="font-size:13px;color:#F7F6F2;background:#188490;padding:8px 16px;border-radius:999px;" style-hover="background:#0B0907;color:#F7F6F2;">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section id="top" data-screen-label="01 Hero" style="position:relative;height:100vh;min-height:680px;max-height:1100px;overflow:hidden;background:#F7F6F2;">
+  {{ heroBg }}
+  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:96px 16px 48px;">
+    <div style="position:relative;max-width:760px;width:100%;border-radius:36px;padding:clamp(32px,4vw,52px) clamp(22px,4vw,56px);background:rgba(247,246,242,0.3);backdrop-filter:blur(36px) saturate(200%);-webkit-backdrop-filter:blur(36px) saturate(200%);border:1px solid rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,0.75), inset 0 0 0 1px rgba(255,255,255,0.12), 0 30px 80px rgba(11,9,7,0.12);display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;">
+      <span style="display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.8);font-size:13px;font-weight:600;color:#188490;"><span style="width:7px;height:7px;border-radius:50%;background:#A8C048;display:block;"></span>PT Kurnia Ciptamoda Gemilang</span>
+      <div style="width:100%;">{{ heroTitle }}</div>
+      <p style="margin:0;max-width:560px;font-size:clamp(16px,1.4vw,19px);line-height:1.4;color:#3D3932;text-wrap:balance;">Charles &amp; Keith. PEDRO. EA7 Emporio Armani. Armani Exchange. Pomelo. All brought to Indonesia by KCG.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding-top:6px;">
+        <a href="#brands" style="padding:13px 26px;border-radius:999px;background:#188490;color:#F7F6F2;font-size:17px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.25);" style-hover="background:#0B0907;color:#F7F6F2;">Explore the brands</a>
+        <a href="#about" style="padding:13px 24px;border-radius:999px;background:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.85);color:#0B0907;font-size:17px;" style-hover="background:rgba(255,255,255,0.85);color:#0B0907;">About KCG ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div style="padding:clamp(48px,6vw,80px) 0 0;">{{ heroImage }}</div>
+
+<section data-screen-label="02 Marquee" style="padding:clamp(72px,9vw,128px) 0;display:flex;flex-direction:column;gap:8px;">
+  {{ marqueeA }}
+  {{ marqueeB }}
+</section>
+
+<section id="about" data-screen-label="03 About" style="scroll-margin-top:52px;padding:0 22px clamp(96px,12vw,180px);display:flex;flex-direction:column;align-items:center;">
+  <div style="max-width:980px;width:100%;display:flex;flex-direction:column;gap:clamp(64px,8vw,120px);">
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <span style="font-size:clamp(17px,1.6vw,21px);font-weight:600;color:#188490;">About KCG</span>
+      {{ aboutText }}
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;">
+      <div style="flex:1 1 240px;background:#ECE9E1;border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;gap:6px;">
+        {{ count104 }}
+        <span style="font-size:19px;font-weight:500;color:#5A554D;">Stores across Indonesia</span>
+      </div>
+      <div style="flex:1 1 240px;background:#ECE9E1;border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;gap:6px;">
+        {{ count5 }}
+        <span style="font-size:19px;font-weight:500;color:#5A554D;">International brands</span>
+      </div>
+      <div style="flex:1 1 240px;background:#ECE9E1;border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;gap:6px;">
+        {{ count25 }}
+        <span style="font-size:19px;font-weight:500;color:#5A554D;">Years in Indonesian retail</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="brands" data-screen-label="04 Brands" style="scroll-margin-top:52px;padding:0 12px clamp(96px,12vw,160px);display:flex;flex-direction:column;align-items:center;gap:clamp(40px,5vw,64px);">
+  <div style="max-width:980px;width:100%;padding:0 10px;display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center;">
+    <h2 style="margin:0;font-size:clamp(40px,5.6vw,80px);font-weight:600;letter-spacing:-0.035em;line-height:1.03;">Five brands.<br><span style="color:#188490;">One home in Indonesia.</span></h2>
+  </div>
+  <div style="max-width:1240px;width:100%;display:flex;flex-direction:column;gap:14vh;padding-bottom:4vh;">
+    <div data-stack-card="0" style="position:sticky;top:84px;width:100%;">
+      <div style="position:relative;height:min(78vh,760px);min-height:460px;border-radius:32px;overflow:hidden;background:#0B0907;color:#F7F6F2;display:flex;flex-direction:column;justify-content:space-between;transform-origin:center top;will-change:transform;box-shadow:0 -12px 40px rgba(11,9,7,0.12);">
+        <img src="uploads/ck-interior-02.jpg" alt="Charles &amp; Keith" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,9,7,0.82) 0%, rgba(11,9,7,0.4) 30%, rgba(11,9,7,0) 58%);pointer-events:none;"></div>
+        <div style="position:relative;padding:clamp(20px,2.4vw,32px);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <span style="padding:7px 14px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);font-size:13px;font-weight:600;color:#F7F6F2;">01 / 05</span>
+        </div>
+        <div style="position:relative;padding:clamp(24px,3.4vw,48px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;">
+          <div style="display:flex;flex-direction:column;gap:10px;min-width:0;max-width:640px;">
+            <span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#F7F6F2;"><span style="width:7px;height:7px;border-radius:50%;background:#A8C048;display:block;"></span>Authorized Distributor in Indonesia</span>
+            <h3 style="margin:0;font-size:clamp(44px,6vw,88px);font-weight:600;letter-spacing:-0.035em;line-height:1;color:#F7F6F2;">Charles &amp; Keith</h3>
+            <p style="margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.4;color:#F7F6F2;">Empowering, trend-forward designs for women.</p>
+          </div>
+          <button onClick="{{ open.ck }}" style="flex:0 0 auto;padding:12px 22px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);color:#F7F6F2;font-size:16px;font-weight:500;cursor:pointer;" style-hover="background:rgba(247,246,242,0.92);color:#0B0907;">Learn more ›</button>
+        </div>
+      </div>
+    </div>
+    <div data-stack-card="1" style="position:sticky;top:102px;width:100%;">
+      <div style="position:relative;height:min(78vh,760px);min-height:460px;border-radius:32px;overflow:hidden;background:#0B0907;color:#F7F6F2;display:flex;flex-direction:column;justify-content:space-between;transform-origin:center top;will-change:transform;box-shadow:0 -12px 40px rgba(11,9,7,0.12);">
+        <img src="uploads/pedro-storefront.jpg" alt="PEDRO" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,9,7,0.82) 0%, rgba(11,9,7,0.4) 30%, rgba(11,9,7,0) 58%);pointer-events:none;"></div>
+        <div style="position:relative;padding:clamp(20px,2.4vw,32px);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <span style="padding:7px 14px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);font-size:13px;font-weight:600;color:#F7F6F2;">02 / 05</span>
+        </div>
+        <div style="position:relative;padding:clamp(24px,3.4vw,48px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;">
+          <div style="display:flex;flex-direction:column;gap:10px;min-width:0;max-width:640px;">
+            <span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#F7F6F2;"><span style="width:7px;height:7px;border-radius:50%;background:#A8C048;display:block;"></span>Authorized Distributor in Indonesia</span>
+            <h3 style="margin:0;font-size:clamp(44px,6vw,88px);font-weight:600;letter-spacing:-0.035em;line-height:1;color:#F7F6F2;">PEDRO</h3>
+            <p style="margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.4;color:#F7F6F2;">Effortless essentials for men and women.</p>
+          </div>
+          <button onClick="{{ open.pedro }}" style="flex:0 0 auto;padding:12px 22px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);color:#F7F6F2;font-size:16px;font-weight:500;cursor:pointer;" style-hover="background:rgba(247,246,242,0.92);color:#0B0907;">Learn more ›</button>
+        </div>
+      </div>
+    </div>
+    <div data-stack-card="2" style="position:sticky;top:120px;width:100%;">
+      <div style="position:relative;height:min(78vh,760px);min-height:460px;border-radius:32px;overflow:hidden;background:#0B0907;color:#F7F6F2;display:flex;flex-direction:column;justify-content:space-between;transform-origin:center top;will-change:transform;box-shadow:0 -12px 40px rgba(11,9,7,0.12);">
+        <img src="uploads/ea-campaign-01.jpg" alt="EA7 Emporio Armani" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,9,7,0.82) 0%, rgba(11,9,7,0.4) 30%, rgba(11,9,7,0) 58%);pointer-events:none;"></div>
+        <div style="position:relative;padding:clamp(20px,2.4vw,32px);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <span style="padding:7px 14px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);font-size:13px;font-weight:600;color:#F7F6F2;">03 / 05</span>
+        </div>
+        <div style="position:relative;padding:clamp(24px,3.4vw,48px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;">
+          <div style="display:flex;flex-direction:column;gap:10px;min-width:0;max-width:640px;">
+            <span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#F7F6F2;"><span style="width:7px;height:7px;border-radius:50%;background:#A8C048;display:block;"></span>Authorized Distributor in Indonesia</span>
+            <h3 style="margin:0;font-size:clamp(44px,6vw,88px);font-weight:600;letter-spacing:-0.035em;line-height:1;color:#F7F6F2;">EA7 Emporio Armani</h3>
+            <p style="margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.4;color:#F7F6F2;">Luxurious, comfortable sportswear.</p>
+          </div>
+          <button onClick="{{ open.ea7 }}" style="flex:0 0 auto;padding:12px 22px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);color:#F7F6F2;font-size:16px;font-weight:500;cursor:pointer;" style-hover="background:rgba(247,246,242,0.92);color:#0B0907;">Learn more ›</button>
+        </div>
+      </div>
+    </div>
+    <div data-stack-card="3" style="position:sticky;top:138px;width:100%;">
+      <div style="position:relative;height:min(78vh,760px);min-height:460px;border-radius:32px;overflow:hidden;background:#0B0907;color:#F7F6F2;display:flex;flex-direction:column;justify-content:space-between;transform-origin:center top;will-change:transform;box-shadow:0 -12px 40px rgba(11,9,7,0.12);">
+        <img src="uploads/ax-campaign-01.jpg" alt="Armani Exchange" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,9,7,0.82) 0%, rgba(11,9,7,0.4) 30%, rgba(11,9,7,0) 58%);pointer-events:none;"></div>
+        <div style="position:relative;padding:clamp(20px,2.4vw,32px);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <span style="padding:7px 14px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);font-size:13px;font-weight:600;color:#F7F6F2;">04 / 05</span>
+        </div>
+        <div style="position:relative;padding:clamp(24px,3.4vw,48px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;">
+          <div style="display:flex;flex-direction:column;gap:10px;min-width:0;max-width:640px;">
+            <span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#F7F6F2;"><span style="width:7px;height:7px;border-radius:50%;background:#A8C048;display:block;"></span>Authorized Distributor in Indonesia</span>
+            <h3 style="margin:0;font-size:clamp(44px,6vw,88px);font-weight:600;letter-spacing:-0.035em;line-height:1;color:#F7F6F2;">Armani Exchange</h3>
+            <p style="margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.4;color:#F7F6F2;">Casually sophisticated apparel with a modern edge.</p>
+          </div>
+          <button onClick="{{ open.ax }}" style="flex:0 0 auto;padding:12px 22px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);color:#F7F6F2;font-size:16px;font-weight:500;cursor:pointer;" style-hover="background:rgba(247,246,242,0.92);color:#0B0907;">Learn more ›</button>
+        </div>
+      </div>
+    </div>
+    <div data-stack-card="4" style="position:sticky;top:156px;width:100%;">
+      <div style="position:relative;height:min(78vh,760px);min-height:460px;border-radius:32px;overflow:hidden;background:#0B0907;color:#F7F6F2;display:flex;flex-direction:column;justify-content:space-between;transform-origin:center top;will-change:transform;box-shadow:0 -12px 40px rgba(11,9,7,0.12);">
+        <img src="uploads/pomelo-jakarta-store.jpg" alt="Pomelo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,9,7,0.82) 0%, rgba(11,9,7,0.4) 30%, rgba(11,9,7,0) 58%);pointer-events:none;"></div>
+        <div style="position:relative;padding:clamp(20px,2.4vw,32px);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <span style="padding:7px 14px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);font-size:13px;font-weight:600;color:#F7F6F2;">05 / 05</span>
+        </div>
+        <div style="position:relative;padding:clamp(24px,3.4vw,48px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;">
+          <div style="display:flex;flex-direction:column;gap:10px;min-width:0;max-width:640px;">
+            <span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#F7F6F2;"><span style="width:7px;height:7px;border-radius:50%;background:#A8C048;display:block;"></span>Authorized Distributor in Indonesia</span>
+            <h3 style="margin:0;font-size:clamp(44px,6vw,88px);font-weight:600;letter-spacing:-0.035em;line-height:1;color:#F7F6F2;">Pomelo</h3>
+            <p style="margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.4;color:#F7F6F2;">Southeast Asia's leading destination for trendy, sustainable fashion.</p>
+          </div>
+          <button onClick="{{ open.pomelo }}" style="flex:0 0 auto;padding:12px 22px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);color:#F7F6F2;font-size:16px;font-weight:500;cursor:pointer;" style-hover="background:rgba(247,246,242,0.92);color:#0B0907;">Learn more ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="05 Distributor" style="padding:0 22px clamp(96px,12vw,160px);display:flex;justify-content:center;">
+  <div style="max-width:1080px;width:100%;border-top:1px solid #DDD7CB;border-bottom:1px solid #DDD7CB;padding:28px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 32px;">
+    <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:17px;font-weight:600;">Charles &amp; Keith</span><span style="font-size:13px;color:#5A554D;">Authorized Distributor in Indonesia</span></div>
+    <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:17px;font-weight:600;">PEDRO</span><span style="font-size:13px;color:#5A554D;">Authorized Distributor in Indonesia</span></div>
+    <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:17px;font-weight:600;">EA7 Emporio Armani</span><span style="font-size:13px;color:#5A554D;">Authorized Distributor in Indonesia</span></div>
+    <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:17px;font-weight:600;">Armani Exchange</span><span style="font-size:13px;color:#5A554D;">Authorized Distributor in Indonesia</span></div>
+    <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:17px;font-weight:600;">Pomelo</span><span style="font-size:13px;color:#5A554D;">Authorized Distributor in Indonesia</span></div>
+  </div>
+</section>
+
+<section data-screen-label="06 Careers + Contact" style="padding:0 12px clamp(96px,12vw,160px);display:flex;justify-content:center;">
+  <div style="max-width:1400px;width:100%;display:flex;flex-wrap:wrap;gap:12px;">
+    <div id="careers" style="scroll-margin-top:64px;flex:1 1 440px;min-width:0;min-height:460px;background:#188490;color:#F7F6F2;border-radius:28px;padding:clamp(40px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <span style="font-size:17px;font-weight:600;">Careers</span>
+        <h2 style="margin:0;font-size:clamp(40px,4.6vw,64px);font-weight:600;letter-spacing:-0.035em;line-height:1.03;">Build a career<br>in fashion retail.</h2>
+      </div>
+      <div style="border:1.5px dashed rgba(247,246,242,0.7);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:4px;">
+        <span style="font-size:13px;font-weight:700;">To be supplied by KCG</span>
+        <span style="font-size:15px;">Open positions and how to apply</span>
+      </div>
+    </div>
+    <div id="contact" style="scroll-margin-top:64px;flex:1 1 440px;min-width:0;min-height:460px;background:#ECE9E1;border-radius:28px;padding:clamp(40px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <span style="font-size:17px;font-weight:600;color:#188490;">Contact</span>
+        <h2 style="margin:0;font-size:clamp(40px,4.6vw,64px);font-weight:600;letter-spacing:-0.035em;line-height:1.03;">Get in touch<br>with KCG.</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 0;border-top:1px solid #DDD7CB;"><span style="font-size:15px;font-weight:600;">Head office</span><span style="font-size:15px;color:#188490;">To be supplied by KCG</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 0;border-top:1px solid #DDD7CB;"><span style="font-size:15px;font-weight:600;">Phone</span><span style="font-size:15px;color:#188490;">To be supplied by KCG</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 0;border-top:1px solid #DDD7CB;"><span style="font-size:15px;font-weight:600;">Email</span><span style="font-size:15px;color:#188490;">To be supplied by KCG</span></div>
+      </div>
+    </div>
+    <div id="inventory" style="scroll-margin-top:64px;flex:1 1 100%;min-width:0;background:#FFFFFF;border:1px solid #DDD7CB;border-radius:28px;padding:clamp(28px,3.4vw,44px) clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 32px;">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <span style="font-size:17px;font-weight:600;color:#188490;">Inventory mapping</span>
+        <span style="font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-0.02em;line-height:1.2;">Stock by brand, store, SKU and size. For KCG staff.</span>
+      </div>
+      <a href="KCG Website.dc.html#/inventory" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:#0B0907;color:#F7F6F2;font-size:15px;font-weight:600;text-decoration:none;flex:none;" style-hover="background:#188490;">Open inventory →</a>
+    </div>
+  </div>
+</section>
+
+
+
+<footer style="background:#0B0907;color:#F7F6F2;">
+  <div style="max-width:1080px;margin:0 auto;padding:clamp(24px,3vw,40px) 22px 28px;display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:32px;">
+      <div style="padding:48px 48px 48px 0;">
+        <div style="position:relative;width:124px;height:48px;overflow:hidden;">
+          <img src="uploads/kcg-logo.png" alt="KCG" style="position:absolute;left:-1px;top:-34.4px;width:124.8px;height:124.8px;max-width:none;">
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(40px,6vw,96px);padding-top:48px;font-size:13px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-weight:600;">Brands</span>
+          <span style="color:#DDD7CB;">Charles &amp; Keith</span>
+          <span style="color:#DDD7CB;">PEDRO</span>
+          <span style="color:#DDD7CB;">EA7 Emporio Armani</span>
+          <span style="color:#DDD7CB;">Armani Exchange</span>
+          <span style="color:#DDD7CB;">Pomelo</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-weight:600;">KCG</span>
+          <a href="#about" style="color:#DDD7CB;" style-hover="color:#F7F6F2;text-decoration:underline;">About</a>
+          <a href="#brands" style="color:#DDD7CB;" style-hover="color:#F7F6F2;text-decoration:underline;">Brands</a>
+          <a href="#careers" style="color:#DDD7CB;" style-hover="color:#F7F6F2;text-decoration:underline;">Careers</a>
+          <a href="#contact" style="color:#DDD7CB;" style-hover="color:#F7F6F2;text-decoration:underline;">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(221,215,203,0.25);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#DDD7CB;">
+      <span>© 2026 PT Kurnia Ciptamoda Gemilang</span>
+      <span>Est. 2000 · Jakarta, Indonesia</span>
+    </div>
+  </div>
+</footer>
+
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ close }}" style="position:fixed;inset:0;z-index:80;background:rgba(11,9,7,0.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);"></div>
+  <div data-screen-label="Brand sheet" style="position:fixed;z-index:90;top:clamp(12px,4vh,48px);bottom:0;left:50%;transform:translateX(-50%);width:min(1100px,100vw);background:rgba(247,246,242,0.86);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,0.7);border-bottom:none;border-radius:28px 28px 0 0;overflow-y:auto;">
+    <div style="position:sticky;top:0;display:flex;justify-content:flex-end;padding:18px 18px 0;z-index:2;">
+      <button onClick="{{ close }}" aria-label="Close" style="width:40px;height:40px;border-radius:50%;border:none;background:#0B0907;color:#F7F6F2;font-size:22px;line-height:1;cursor:pointer;">×</button>
+    </div>
+    <div style="padding:8px clamp(22px,5vw,72px) 72px;display:flex;flex-direction:column;gap:36px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <span style="font-size:17px;font-weight:600;color:#188490;">Authorized Distributor of {{ sheet.name }} in Indonesia</span>
+        <h2 style="margin:0;font-size:clamp(44px,6vw,80px);font-weight:600;letter-spacing:-0.035em;line-height:1.02;">{{ sheet.name }}</h2>
+        <p style="margin:0;font-size:clamp(19px,2vw,26px);line-height:1.35;color:#5A554D;max-width:640px;">{{ sheet.line }}</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <sc-for list="{{ sheet.photos }}" as="p" hint-placeholder-count="2">
+          <div style="flex:{{ p.flex }};max-width:{{ p.maxW }};min-width:0;aspect-ratio:{{ p.ratio }};border-radius:18px;overflow:hidden;background:#ECE9E1;"><img src="{{ p.src }}" alt="{{ sheet.name }}" style="width:100%;height:100%;object-fit:cover;"></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const h = React.createElement;
+const INK = '#0B0907', TEAL = '#188490', LIME = '#A8C048';
+
+function useInView(ref, threshold = 0.2) {
+  const [v, setV] = React.useState(false);
+  React.useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setV(true); io.disconnect(); } }, { threshold });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  return v;
+}
+function useScrollProgress(ref, fn) {
+  const [p, setP] = React.useState(0);
+  React.useEffect(() => {
+    const on = () => { const el = ref.current; if (el) setP(Math.max(0, Math.min(1, fn(el.getBoundingClientRect(), window.innerHeight)))); };
+    on(); window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
+  }, []);
+  return p;
+}
+
+// Blur-in headline, word by word
+function BlurText({ text, accent, style }) {
+  const ref = React.useRef(); const v = useInView(ref, 0.1);
+  const words = text.split(' ');
+  return h('h1', { ref, style }, words.map((w, i) => h('span', { key: i, style: {
+    display: 'inline-block', whiteSpace: 'pre', color: w === accent ? TEAL : 'inherit',
+    filter: v ? 'blur(0px)' : 'blur(14px)', opacity: v ? 1 : 0, transform: v ? 'none' : 'translateY(0.3em)',
+    transition: `filter 1000ms ${i * 80}ms cubic-bezier(.2,.7,.2,1), opacity 1000ms ${i * 80}ms, transform 1000ms ${i * 80}ms cubic-bezier(.2,.7,.2,1)` } },
+    w + (i < words.length - 1 ? ' ' : ''))));
+}
+
+// Image that grows to full bleed as it scrolls into view
+function ScrollScaleImage({ src, alt }) {
+  const ref = React.useRef();
+  const p = useScrollProgress(ref, (r, vh) => (vh - r.top) / (vh * 0.85));
+  return h('div', { ref, style: { width: `${80 + 20 * p}%`, margin: '0 auto' } },
+    h('div', { style: { aspectRatio: '21 / 10', minHeight: 260, overflow: 'hidden', borderRadius: `${28 * (1 - p)}px`, background: '#ECE9E1' } },
+      h('img', { src, alt, style: { width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', transform: `scale(${1.12 - 0.12 * p})` } })));
+}
+
+// Hero backdrop: tilted columns of brand photos drifting up/down, with mouse parallax
+const HERO_PHOTOS = ['uploads/ck-interior-01.jpg','uploads/ax-campaign-02.jpg','uploads/pedro-men-01.jpg','uploads/ea-hero-01.jpg','uploads/ck-storefront-01.jpg','uploads/pomelo-jakarta-store.jpg','uploads/ax-campaign-01.jpg','uploads/pedro-women-01.jpg','uploads/ck-interior-02.jpg','uploads/ea-campaign-01.jpg','uploads/pedro-storefront.jpg'];
+function PhotoColumns() {
+  const ref = React.useRef();
+  React.useEffect(() => {
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf;
+    const mv = e => { tx = (e.clientX / window.innerWidth - 0.5) * -40; ty = (e.clientY / window.innerHeight - 0.5) * -30; };
+    const loop = () => { cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; if (ref.current) ref.current.style.transform = `translate3d(${cx}px,${cy}px,0) rotate(-9deg) scale(1.25)`; raf = requestAnimationFrame(loop); };
+    window.addEventListener('mousemove', mv); raf = requestAnimationFrame(loop);
+    return () => { window.removeEventListener('mousemove', mv); cancelAnimationFrame(raf); };
+  }, []);
+  const cols = [0, 1, 2, 3, 4, 5];
+  return h('div', { style: { position: 'absolute', inset: 0, overflow: 'hidden', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%)', maskImage: 'linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%)' } },
+    h('div', { ref, style: { position: 'absolute', inset: '-20% -10%', display: 'flex', justifyContent: 'center', gap: 16, willChange: 'transform' } },
+      cols.map(c => {
+        const list = HERO_PHOTOS.slice(c * 2 % HERO_PHOTOS.length).concat(HERO_PHOTOS.slice(0, c * 2 % HERO_PHOTOS.length)).slice(0, 5);
+        const seq = [...list, ...list];
+        return h('div', { key: c, style: { flex: '0 0 clamp(150px,17vw,280px)', display: 'flex', flexDirection: 'column', gap: 16,
+          animation: `${c % 2 ? 'kcgDown' : 'kcgUp'} ${70 + c * 9}s linear infinite` } },
+          seq.map((src, i) => h('div', { key: i, style: { aspectRatio: i % 3 === 1 ? '4 / 5' : '3 / 4', borderRadius: 22, overflow: 'hidden', background: '#ECE9E1', flex: '0 0 auto' } },
+            h('img', { src, alt: '', style: { width: '100%', height: '100%', objectFit: 'cover' } }))));
+      })));
+}
+
+// Marquee that speeds up with scroll velocity
+function VelocityMarquee({ items, direction = 1 }) {
+  const track = React.useRef();
+  React.useEffect(() => {
+    let x = 0, last = window.scrollY, vel = 0, raf;
+    const loop = () => {
+      const y = window.scrollY; vel += ((y - last) - vel) * 0.12; last = y;
+      x -= (0.5 + Math.min(Math.abs(vel) * 0.25, 10)) * direction;
+      const el = track.current;
+      if (el) { const w = el.scrollWidth / 2; if (x <= -w) x += w; if (x > 0) x -= w; el.style.transform = `translate3d(${x}px,0,0)`; }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop); return () => cancelAnimationFrame(raf);
+  }, []);
+  const seq = [...items, ...items, ...items, ...items];
+  return h('div', { style: { overflow: 'hidden', width: '100%' } },
+    h('div', { ref: track, style: { display: 'flex', width: 'max-content', willChange: 'transform' } },
+      seq.map((t, i) => h('span', { key: i, style: { display: 'flex', alignItems: 'center', gap: '0.45em', paddingRight: '0.45em', whiteSpace: 'nowrap',
+        fontSize: 'clamp(48px,8vw,128px)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.1, color: direction > 0 ? INK : TEAL } },
+        t, h('span', { style: { width: '0.16em', height: '0.16em', borderRadius: '50%', background: LIME, display: 'block' } })))));
+}
+
+// Words fill in as you scroll
+function ScrollReveal({ text }) {
+  const ref = React.useRef();
+  const p = useScrollProgress(ref, (r, vh) => (vh * 0.8 - r.top) / (r.height + vh * 0.25));
+  const words = text.split(' ');
+  return h('p', { ref, style: { margin: 0, fontSize: 'clamp(28px,3.6vw,52px)', fontWeight: 600, letterSpacing: '-0.025em', lineHeight: 1.18, textWrap: 'pretty' } },
+    words.map((w, i) => h('span', { key: i, style: { color: i / words.length < p ? INK : '#C9C3B6', transition: 'color 250ms ease' } }, w + ' ')));
+}
+
+function CountUp({ to, suffix = '' }) {
+  const ref = React.useRef(); const v = useInView(ref, 0.5);
+  const [n, setN] = React.useState(0);
+  React.useEffect(() => {
+    if (!v) return; let raf, t0;
+    const step = t => { t0 = t0 || t; const k = Math.min(1, (t - t0) / 1600); setN(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf);
+  }, [v]);
+  return h('span', { ref, style: { fontSize: 'clamp(72px,8vw,112px)', fontWeight: 600, letterSpacing: '-0.05em', lineHeight: 1, color: TEAL, fontVariantNumeric: 'tabular-nums' } }, n + suffix);
+}
+
+const BRANDS = {
+  ck: { name: 'Charles & Keith', line: 'Empowering, trend-forward designs for women.', photos: [
+    { src: 'uploads/ck-storefront-01.jpg', ratio: '16 / 9', flex: '1 1 100%', maxW: '100%' },
+    { src: 'uploads/ck-interior-01.jpg', ratio: '3 / 4', flex: '1 1 300px', maxW: '100%' },
+    { src: 'uploads/ck-interior-02.jpg', ratio: '3 / 4', flex: '1 1 300px', maxW: '100%' }] },
+  pedro: { name: 'PEDRO', line: 'Effortless essentials for men and women.', photos: [
+    { src: 'uploads/pedro-storefront.jpg', ratio: '1920 / 862', flex: '1 1 100%', maxW: '100%' },
+    { src: 'uploads/pedro-men-01.jpg', ratio: '4 / 5', flex: '0 1 300px', maxW: '344px' },
+    { src: 'uploads/pedro-women-01.jpg', ratio: '4 / 5', flex: '0 1 300px', maxW: '344px' }] },
+  ea7: { name: 'EA7 Emporio Armani', line: 'Luxurious, comfortable sportswear.', photos: [
+    { src: 'uploads/ea-hero-01.jpg', ratio: '16 / 9', flex: '1 1 100%', maxW: '100%' },
+    { src: 'uploads/ea-campaign-01.jpg', ratio: '16 / 9', flex: '1 1 100%', maxW: '100%' }] },
+  ax: { name: 'Armani Exchange', line: 'Casually sophisticated apparel with a modern edge.', photos: [
+    { src: 'uploads/ax-campaign-01.jpg', ratio: '16 / 9', flex: '1 1 100%', maxW: '100%' },
+    { src: 'uploads/ax-campaign-02.jpg', ratio: '16 / 9', flex: '1 1 100%', maxW: '100%' }] },
+  pomelo: { name: 'Pomelo', line: "Southeast Asia's leading destination for trendy, sustainable fashion.", photos: [
+    { src: 'uploads/pomelo-jakarta-store.jpg', ratio: '3 / 2', flex: '0 1 540px', maxW: '540px' }] },
+};
+const NAMES = Object.values(BRANDS).map(b => b.name);
+
+class Component extends DCLogic {
+  state = { sheet: null };
+  componentDidMount() {
+    this.onKey = e => { if (e.key === 'Escape') this.setState({ sheet: null }); };
+    window.addEventListener('keydown', this.onKey);
+    this.onStack = () => {
+      const cards = [...document.querySelectorAll('[data-stack-card]')];
+      cards.forEach((c, i) => {
+        const inner = c.firstElementChild, next = cards[i + 1];
+        let p = 0;
+        if (next) { const r = next.getBoundingClientRect(); p = Math.max(0, Math.min(1, 1 - (r.top - parseFloat(next.style.top)) / (window.innerHeight * 0.8))); }
+        inner.style.transform = 'scale(' + (1 - 0.07 * p) + ')';
+        inner.style.filter = 'brightness(' + (1 - 0.4 * p) + ')';
+      });
+    };
+    window.addEventListener('scroll', this.onStack, { passive: true });
+    window.addEventListener('resize', this.onStack);
+    setTimeout(this.onStack, 100);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); window.removeEventListener('scroll', this.onStack); window.removeEventListener('resize', this.onStack); }
+  renderVals() {
+    if (!this._els) this._els = {
+      heroTitle: h(BlurText, { text: "Indonesia's home for Five leading fashion brands.", accent: 'Five', style: { margin: 0, fontSize: 'clamp(40px,5.4vw,76px)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.02 } }),
+      heroBg: h(PhotoColumns),
+      heroImage: h(ScrollScaleImage, { src: 'uploads/ax-campaign-01.jpg', alt: 'Armani Exchange campaign' }),
+      marqueeA: h(VelocityMarquee, { items: NAMES, direction: 1 }),
+      marqueeB: h(VelocityMarquee, { items: [...NAMES].reverse(), direction: -1 }),
+      aboutText: h(ScrollReveal, { text: 'With over 25 years in the Indonesian retail market, PT Kurnia Ciptamoda Gemilang (KCG) has established a strong presence, bringing our partner brands to Indonesia and taking part in driving national economic growth.' }),
+      count104: h(CountUp, { to: 104 }), count5: h(CountUp, { to: 5 }), count25: h(CountUp, { to: 25, suffix: '+' }),
+    };
+    const s = this.state.sheet;
+    return {
+      ...this._els,
+      open: Object.fromEntries(Object.keys(BRANDS).map(k => [k, () => this.setState({ sheet: k })])),
+      sheetOpen: !!s, sheet: s ? BRANDS[s] : { photos: [] },
+      close: () => this.setState({ sheet: null }),
+    };
+  }
+}
+</script>
+</body>
+</html>
