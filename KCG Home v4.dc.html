@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,9 @@
 <body>
 <x-dc>
 <helmet>
-<title>KCG — PT Kurnia Ciptamoda Gemilang</title>
+<title>KCG | PT Kurnia Ciptamoda Gemilang</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A concept preview of PT Kurnia Ciptamoda Gemilang and its Inventory demo.">
 <link rel="icon" href="uploads/kcg-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;display=swap" rel="stylesheet">
@@ -46,7 +48,7 @@ button{font-family:'Geist',sans-serif}
   {{ heroBg }}
   <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:96px 16px 48px;">
     <div style="position:relative;max-width:760px;width:100%;border-radius:36px;padding:clamp(32px,4vw,52px) clamp(22px,4vw,56px);background:rgba(247,246,242,0.3);backdrop-filter:blur(36px) saturate(200%);-webkit-backdrop-filter:blur(36px) saturate(200%);border:1px solid rgba(255,255,255,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,0.75), inset 0 0 0 1px rgba(255,255,255,0.12), 0 30px 80px rgba(11,9,7,0.12);display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;">
-      <span style="display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.8);font-size:13px;font-weight:600;color:#188490;"><span style="width:7px;height:7px;border-radius:50%;background:#A8C048;display:block;"></span>PT Kurnia Ciptamoda Gemilang</span>
+      <span style="display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.8);font-size:13px;font-weight:600;color:#188490;"><span style="width:7px;height:7px;border-radius:50%;background:#A8C048;display:block;"></span>Concept preview · PT Kurnia Ciptamoda Gemilang</span>
       <div style="width:100%;">{{ heroTitle }}</div>
       <p style="margin:0;max-width:560px;font-size:clamp(16px,1.4vw,19px);line-height:1.4;color:#3D3932;text-wrap:balance;">Charles &amp; Keith. PEDRO. EA7 Emporio Armani. Armani Exchange. Pomelo. All brought to Indonesia by KCG.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding-top:6px;">
@@ -71,15 +73,15 @@ button{font-family:'Geist',sans-serif}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:20px;">
       <div style="flex:1 1 240px;background:#ECE9E1;border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;gap:6px;">
-        {{ count104 }}
-        <span style="font-size:19px;font-weight:500;color:#5A554D;">Stores across Indonesia</span>
+        <span style="font-family:'Bodoni Moda',serif;font-size:clamp(64px,8vw,128px);line-height:1;color:#188490;">1998</span>
+        <span style="font-size:19px;font-weight:500;color:#5A554D;">Since</span>
       </div>
       <div style="flex:1 1 240px;background:#ECE9E1;border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;gap:6px;">
         {{ count5 }}
         <span style="font-size:19px;font-weight:500;color:#5A554D;">International brands</span>
       </div>
       <div style="flex:1 1 240px;background:#ECE9E1;border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;gap:6px;">
-        {{ count25 }}
+        {{ count28 }}
         <span style="font-size:19px;font-weight:500;color:#5A554D;">Years in Indonesian retail</span>
       </div>
     </div>
@@ -214,10 +216,11 @@ button{font-family:'Geist',sans-serif}
     </div>
     <div id="inventory" style="scroll-margin-top:64px;flex:1 1 100%;min-width:0;background:#FFFFFF;border:1px solid #DDD7CB;border-radius:28px;padding:clamp(28px,3.4vw,44px) clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 32px;">
       <div style="display:flex;flex-direction:column;gap:6px;">
-        <span style="font-size:17px;font-weight:600;color:#188490;">Inventory mapping</span>
-        <span style="font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-0.02em;line-height:1.2;">Stock by brand, store, SKU and size. For KCG staff.</span>
-      </div>
-      <a href="KCG Website.dc.html#/inventory" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:#0B0907;color:#F7F6F2;font-size:15px;font-weight:600;text-decoration:none;flex:none;" style-hover="background:#188490;">Open inventory →</a>
+         <span style="font-size:17px;font-weight:600;color:#188490;">Inventory mapping demo</span>
+         <span style="font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-0.02em;line-height:1.2;">Preview stock by brand, store, SKU and size.</span>
+         <span style="font-size:13px;color:#5A554D;">Sample data, not connected to KCG systems.</span>
+       </div>
+       <a href="https://kcg-inventory.goodluckhavefun.space/dashboard" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:#0B0907;color:#F7F6F2;font-size:15px;font-weight:600;text-decoration:none;flex:none;" style-hover="background:#188490;">Open inventory demo →</a>
     </div>
   </div>
 </section>
@@ -252,7 +255,7 @@ button{font-family:'Geist',sans-serif}
     </div>
     <div style="border-top:1px solid rgba(221,215,203,0.25);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#DDD7CB;">
       <span>© 2026 PT Kurnia Ciptamoda Gemilang</span>
-      <span>Est. 2000 · Jakarta, Indonesia</span>
+       <span>Since 1998 · Jakarta, Indonesia</span>
     </div>
   </div>
 </footer>
@@ -436,8 +439,8 @@ class Component extends DCLogic {
       heroImage: h(ScrollScaleImage, { src: 'uploads/ax-campaign-01.jpg', alt: 'Armani Exchange campaign' }),
       marqueeA: h(VelocityMarquee, { items: NAMES, direction: 1 }),
       marqueeB: h(VelocityMarquee, { items: [...NAMES].reverse(), direction: -1 }),
-      aboutText: h(ScrollReveal, { text: 'With over 25 years in the Indonesian retail market, PT Kurnia Ciptamoda Gemilang (KCG) has established a strong presence, bringing our partner brands to Indonesia and taking part in driving national economic growth.' }),
-      count104: h(CountUp, { to: 104 }), count5: h(CountUp, { to: 5 }), count25: h(CountUp, { to: 25, suffix: '+' }),
+      aboutText: h(ScrollReveal, { text: "Since 1998, KCG has built its presence in Indonesia's retail market by growing partner brands and contributing to national economic development." }),
+      count5: h(CountUp, { to: 5 }), count28: h(CountUp, { to: 28, suffix: '+' }),
     };
     const s = this.state.sheet;
     return {
