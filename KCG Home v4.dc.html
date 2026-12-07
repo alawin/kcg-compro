@@ -142,7 +142,7 @@ button{font-family:'Geist',sans-serif}
     </div>
     <div data-stack-card="3" style="position:sticky;top:138px;width:100%;">
       <div style="position:relative;height:min(78vh,760px);min-height:460px;border-radius:32px;overflow:hidden;background:#0B0907;color:#F7F6F2;display:flex;flex-direction:column;justify-content:space-between;transform-origin:center top;will-change:transform;box-shadow:0 -12px 40px rgba(11,9,7,0.12);">
-        <img src="uploads/ax-campaign-desert.jpg" alt="Armani Exchange" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;">
+        <img src="uploads/ax-campaign-02.jpg" alt="Armani Exchange" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;">
         <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,9,7,0.82) 0%, rgba(11,9,7,0.4) 30%, rgba(11,9,7,0) 58%);pointer-events:none;"></div>
         <div style="position:relative;padding:clamp(20px,2.4vw,32px);display:flex;justify-content:space-between;align-items:center;gap:12px;">
           <span style="padding:7px 14px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);font-size:13px;font-weight:600;color:#F7F6F2;">04 / 05</span>
@@ -159,7 +159,7 @@ button{font-family:'Geist',sans-serif}
     </div>
     <div data-stack-card="4" style="position:sticky;top:156px;width:100%;">
       <div style="position:relative;height:min(78vh,760px);min-height:460px;border-radius:32px;overflow:hidden;background:#0B0907;color:#F7F6F2;display:flex;flex-direction:column;justify-content:space-between;transform-origin:center top;will-change:transform;box-shadow:0 -12px 40px rgba(11,9,7,0.12);">
-        <img src="uploads/pomelo-jakarta-store.jpg" alt="Pomelo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+        <img src="uploads/pomelo-man-campaign.webp" alt="Pomelo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
         <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,9,7,0.82) 0%, rgba(11,9,7,0.4) 30%, rgba(11,9,7,0) 58%);pointer-events:none;"></div>
         <div style="position:relative;padding:clamp(20px,2.4vw,32px);display:flex;justify-content:space-between;align-items:center;gap:12px;">
           <span style="padding:7px 14px;border-radius:999px;background:rgba(247,246,242,0.22);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.45);font-size:13px;font-weight:600;color:#F7F6F2;">05 / 05</span>
@@ -433,7 +433,7 @@ class Component extends DCLogic {
     if (!this._els) this._els = {
       heroTitle: h(BlurText, { text: "Indonesia's home for Five leading fashion brands.", accent: 'Five', style: { margin: 0, fontSize: 'clamp(34px,4.2vw,58px)', fontWeight: 600, letterSpacing: '-0.035em', lineHeight: 1.05 } }),
       heroBg: h(PhotoColumns),
-      heroImage: h(ScrollScaleImage, { src: 'uploads/ax-campaign-desert.jpg', alt: 'Armani Exchange campaign' }),
+      heroImage: h(ScrollScaleImage, { src: 'uploads/ax-campaign-02.jpg', alt: 'Armani Exchange campaign' }),
       marqueeA: h(VelocityMarquee, { items: NAMES, direction: 1 }),
       marqueeB: h(VelocityMarquee, { items: [...NAMES].reverse(), direction: -1 }),
       aboutText: h(ScrollReveal, { text: "Since 1998, KCG has built its presence in Indonesia's retail market by growing partner brands and contributing to national economic development." }),
