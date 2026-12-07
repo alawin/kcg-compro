@@ -72,17 +72,13 @@ button{font-family:'Geist',sans-serif}
       {{ aboutText }}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:20px;">
-      <div style="flex:1 1 240px;background:#ECE9E1;border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;gap:6px;">
-        <span style="font-family:'Bodoni Moda',serif;font-size:clamp(64px,8vw,128px);line-height:1;color:#188490;">1998</span>
-        <span style="font-size:19px;font-weight:500;color:#5A554D;">Since</span>
-      </div>
-      <div style="flex:1 1 240px;background:#ECE9E1;border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;gap:6px;">
+      <div style="flex:1 1 240px;background:#EFECE5;border-radius:20px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:8px;">
         {{ count5 }}
-        <span style="font-size:19px;font-weight:500;color:#5A554D;">International brands</span>
+        <span style="font-size:16px;font-weight:500;color:#5A554D;">International brands</span>
       </div>
-      <div style="flex:1 1 240px;background:#ECE9E1;border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;gap:6px;">
+      <div style="flex:1 1 240px;background:#EFECE5;border-radius:20px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:8px;">
         {{ count28 }}
-        <span style="font-size:19px;font-weight:500;color:#5A554D;">Years in Indonesian retail</span>
+        <span style="font-size:16px;font-weight:500;color:#5A554D;">Years in Indonesian retail</span>
       </div>
     </div>
   </div>
@@ -90,7 +86,7 @@ button{font-family:'Geist',sans-serif}
 
 <section id="brands" data-screen-label="04 Brands" style="scroll-margin-top:52px;padding:0 12px clamp(96px,12vw,160px);display:flex;flex-direction:column;align-items:center;gap:clamp(40px,5vw,64px);">
   <div style="max-width:980px;width:100%;padding:0 10px;display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center;">
-    <h2 style="margin:0;font-size:clamp(40px,5.6vw,80px);font-weight:600;letter-spacing:-0.035em;line-height:1.03;">Five brands.<br><span style="color:#188490;">One home in Indonesia.</span></h2>
+    <h2 style="margin:0;font-size:clamp(34px,4.4vw,60px);font-weight:600;letter-spacing:-0.03em;line-height:1.05;">Five brands.<br><span style="color:#188490;">One home in Indonesia.</span></h2>
   </div>
   <div style="max-width:1240px;width:100%;display:flex;flex-direction:column;gap:14vh;padding-bottom:4vh;">
     <div data-stack-card="0" style="position:sticky;top:84px;width:100%;">
@@ -220,7 +216,7 @@ button{font-family:'Geist',sans-serif}
          <span style="font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-0.02em;line-height:1.2;">Preview stock by brand, store, SKU and size.</span>
          <span style="font-size:13px;color:#5A554D;">Sample data, not connected to KCG systems.</span>
        </div>
-       <a href="https://kcg-inventory.goodluckhavefun.space/#/inventory" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:#0B0907;color:#F7F6F2;font-size:15px;font-weight:600;text-decoration:none;flex:none;" style-hover="background:#188490;">Open inventory demo →</a>
+       <a href="https://kcg-inventory.goodluckhavefun.space/" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:#0B0907;color:#F7F6F2;font-size:15px;font-weight:600;text-decoration:none;flex:none;" style-hover="background:#188490;">Open inventory demo →</a>
     </div>
   </div>
 </section>
@@ -377,7 +373,7 @@ function ScrollReveal({ text }) {
   const ref = React.useRef();
   const p = useScrollProgress(ref, (r, vh) => (vh * 0.8 - r.top) / (r.height + vh * 0.25));
   const words = text.split(' ');
-  return h('p', { ref, style: { margin: 0, fontSize: 'clamp(28px,3.6vw,52px)', fontWeight: 600, letterSpacing: '-0.025em', lineHeight: 1.18, textWrap: 'pretty' } },
+  return h('p', { ref, style: { margin: 0, fontSize: 'clamp(24px,2.8vw,38px)', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.25, textWrap: 'pretty' } },
     words.map((w, i) => h('span', { key: i, style: { color: i / words.length < p ? INK : '#C9C3B6', transition: 'color 250ms ease' } }, w + ' ')));
 }
 
@@ -389,7 +385,7 @@ function CountUp({ to, suffix = '' }) {
     const step = t => { t0 = t0 || t; const k = Math.min(1, (t - t0) / 1600); setN(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) raf = requestAnimationFrame(step); };
     raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf);
   }, [v]);
-  return h('span', { ref, style: { fontSize: 'clamp(72px,8vw,112px)', fontWeight: 600, letterSpacing: '-0.05em', lineHeight: 1, color: TEAL, fontVariantNumeric: 'tabular-nums' } }, n + suffix);
+  return h('span', { ref, style: { fontSize: 'clamp(52px,5.5vw,80px)', fontWeight: 600, letterSpacing: '-0.045em', lineHeight: 1, color: TEAL, fontVariantNumeric: 'tabular-nums' } }, n + suffix);
 }
 
 const BRANDS = {
@@ -434,7 +430,7 @@ class Component extends DCLogic {
   componentWillUnmount() { window.removeEventListener('keydown', this.onKey); window.removeEventListener('scroll', this.onStack); window.removeEventListener('resize', this.onStack); }
   renderVals() {
     if (!this._els) this._els = {
-      heroTitle: h(BlurText, { text: "Indonesia's home for Five leading fashion brands.", accent: 'Five', style: { margin: 0, fontSize: 'clamp(40px,5.4vw,76px)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.02 } }),
+      heroTitle: h(BlurText, { text: "Indonesia's home for Five leading fashion brands.", accent: 'Five', style: { margin: 0, fontSize: 'clamp(34px,4.2vw,58px)', fontWeight: 600, letterSpacing: '-0.035em', lineHeight: 1.05 } }),
       heroBg: h(PhotoColumns),
       heroImage: h(ScrollScaleImage, { src: 'uploads/ax-campaign-01.jpg', alt: 'Armani Exchange campaign' }),
       marqueeA: h(VelocityMarquee, { items: NAMES, direction: 1 }),
